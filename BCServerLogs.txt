@@ -1,0 +1,10 @@
+Oct 31, 2025 4:23:20 PM StoreImpl log
+INFO: BCM1111 attempted to add item milkBC1212 in quantity 70 at price 2.0
+Oct 31, 2025 4:23:20 PM StoreImpl log
+INFO: Added 70 milk to the store. There is no current waitlist for this item.
+Nov 02, 2025 11:57:26 AM StoreImpl log
+INFO: Customer BCU1111's budget has been set to 1000.0
+Nov 02, 2025 12:04:03 PM StoreImpl log
+INFO: A waitlist was created for item QC1111
+Nov 02, 2025 12:04:03 PM StoreImpl log
+INFO: Customer BCU1111 has been added to the waitlist for item QC1111

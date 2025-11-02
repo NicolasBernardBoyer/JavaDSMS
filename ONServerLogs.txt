@@ -1,0 +1,40 @@
+Oct 31, 2025 4:22:54 PM StoreImpl log
+INFO: ONM1111 attempted to add item cakeON1111 in quantity 2 at price 4.0
+Oct 31, 2025 4:22:54 PM StoreImpl log
+INFO: Added 2 cake to the store. There is no current waitlist for this item.
+Oct 31, 2025 4:27:12 PM StoreImpl log
+INFO: Customer ONU1111's budget has been set to 1000.0
+Oct 31, 2025 4:27:39 PM StoreImpl log
+INFO: ONU1111 is trying to purchase ON1111 at date 09302025
+Oct 31, 2025 4:28:04 PM StoreImpl log
+INFO: Customer ONU1111's budget has been set to 1000.0
+Oct 31, 2025 4:29:00 PM StoreImpl log
+INFO: ONU1111 is trying to purchase ON1111 at date 31092025
+Oct 31, 2025 4:29:00 PM StoreImpl log
+INFO: Customer ONU1111 new budget is 996.0
+Oct 31, 2025 4:29:00 PM StoreImpl log
+INFO: Item purchased. There are now 0 left.
+Nov 02, 2025 2:14:01 PM StoreImpl log
+INFO: Customer ONU1111's budget has been set to 1000.0
+Nov 02, 2025 2:18:54 PM StoreImpl log
+INFO: A waitlist was created for item ON1111
+Nov 02, 2025 2:18:54 PM StoreImpl log
+INFO: Customer ONU1111 has been added to the waitlist for item ON1111
+Nov 02, 2025 2:25:58 PM StoreImpl log
+INFO: Customer ONU1111's budget has been set to 1000.0
+Nov 02, 2025 3:43:33 PM StoreImpl log
+INFO: Customer ONU1111's budget has been set to 1000.0
+Nov 02, 2025 3:43:47 PM StoreImpl log
+INFO: ONU1111 is trying to purchase QC1111 at date 17122025
+Nov 02, 2025 3:43:47 PM StoreImpl log
+INFO: This itemID doesn't exist in our database. Please try again.
+Nov 02, 2025 3:43:47 PM StoreImpl log
+INFO: There are no more items QC1111 in stock.
+Nov 02, 2025 3:51:10 PM StoreImpl log
+INFO: Customer ONU1111's budget has been set to 1000.0
+Nov 02, 2025 3:51:22 PM StoreImpl log
+INFO: ONU1111 is trying to purchase QC1111 at date 17022025
+Nov 02, 2025 3:51:22 PM StoreImpl log
+INFO: This itemID doesn't exist in our database. Please try again.
+Nov 02, 2025 3:51:23 PM StoreImpl log
+INFO: Successfully purchased QC1111 for ONU1111 from QC store.

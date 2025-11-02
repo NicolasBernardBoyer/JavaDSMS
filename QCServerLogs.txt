@@ -1,0 +1,102 @@
+Oct 02, 2025 3:36:47 PM StoreImpl log
+INFO: Customer QCU1111's budget has been set to 1000.0
+Oct 02, 2025 3:37:25 PM StoreImpl log
+INFO: QCU1111 is trying to purchase QC1012 at date 17022003
+Oct 02, 2025 3:37:25 PM StoreImpl log
+INFO: Customer QCU1111 new budget is 998.0
+Oct 02, 2025 3:37:25 PM StoreImpl log
+INFO: Item purchased. There are now 9 left.
+Oct 02, 2025 3:38:24 PM StoreImpl log
+INFO: QCU1111 is trying to purchase QC1023 at date 16122003
+Oct 02, 2025 3:38:24 PM StoreImpl log
+INFO: Customer QCU1111 new budget is 992.5
+Oct 02, 2025 3:38:24 PM StoreImpl log
+INFO: Item purchased. There are now 0 left.
+Oct 02, 2025 3:38:46 PM StoreImpl log
+INFO: A waitlist was created for item QC1023
+Oct 02, 2025 3:38:46 PM StoreImpl log
+INFO: Customer QCU1111 has been added to the waitlist for item QC1023
+Oct 18, 2025 1:20:38 PM StoreImpl log
+INFO: Customer 's budget has been set to 1000.0
+Oct 18, 2025 1:20:57 PM StoreImpl log
+INFO: Customer 's budget has been set to 1000.0
+Oct 18, 2025 5:22:52 PM StoreImpl log
+INFO: Customer 's budget has been set to 1000.0
+Oct 18, 2025 6:09:18 PM StoreImpl log
+INFO: QCM1111 attempted to add item PancakesQC1111 in quantity 10 at price 10.0
+Oct 18, 2025 6:09:18 PM StoreImpl log
+INFO: Added 10Pancakes to the store. Waitlist will be notified of restock.
+Oct 18, 2025 6:15:44 PM StoreImpl log
+INFO: QCM1111 attempted to add item pancakesQC1111 in quantity 5 at price 10.0
+Oct 18, 2025 6:15:44 PM StoreImpl log
+INFO: Added 5 pancakes to the store. There is no current waitlist for this item.
+Oct 18, 2025 6:53:19 PM StoreImpl log
+INFO: QCM1111 attempted to add item pancakesQC1111 in quantity 5 at price 5.0
+Oct 18, 2025 6:53:19 PM StoreImpl log
+INFO: Added 5 pancakes to the store.
+Oct 18, 2025 6:53:30 PM StoreImpl log
+INFO: QCM1111 is attempting to remove item QC1111 to store in quantity 5
+Oct 29, 2025 9:14:05 PM StoreImpl log
+INFO: Customer QCU1011's budget has been set to 1000.0
+Oct 29, 2025 9:14:32 PM StoreImpl log
+INFO: QCU1011 is trying to purchase QC1002 at date 17022003
+Oct 29, 2025 9:14:32 PM StoreImpl log
+INFO: Customer QCU1011 new budget is 994.5
+Oct 29, 2025 9:14:32 PM StoreImpl log
+INFO: Item purchased. There are now 0 left.
+Oct 29, 2025 9:15:03 PM StoreImpl log
+INFO: A waitlist was created for item QC1002
+Oct 29, 2025 9:15:03 PM StoreImpl log
+INFO: Customer QCU1011 has been added to the waitlist for item QC1002
+Oct 30, 2025 11:43:23 PM StoreImpl log
+INFO: Customer ONU1111's budget has been set to 1000.0
+Oct 31, 2025 4:19:42 PM StoreImpl log
+INFO: QCM1111 attempted to add item chocolateQC1111 in quantity 5 at price 8.0
+Oct 31, 2025 4:19:42 PM StoreImpl log
+INFO: Added 5 chocolate to the store. There is no current waitlist for this item.
+Oct 31, 2025 4:21:51 PM StoreImpl log
+INFO: QCM1111 attempted to add item chocolateQC1111 in quantity 0 at price 8.0
+Oct 31, 2025 4:21:51 PM StoreImpl log
+INFO: Added 0 chocolate to the store.
+Oct 31, 2025 4:24:10 PM StoreImpl log
+INFO: Customer QCU1111's budget has been set to 1000.0
+Oct 31, 2025 4:24:55 PM StoreImpl log
+INFO: QCU1111 is trying to purchase QC1111 at date 10312025
+Oct 31, 2025 4:25:19 PM StoreImpl log
+INFO: Customer QCU1111's budget has been set to 1000.0
+Oct 31, 2025 4:25:36 PM StoreImpl log
+INFO: QCU1111 is trying to purchase QC1111 at date 31102025
+Oct 31, 2025 4:25:36 PM StoreImpl log
+INFO: Customer QCU1111 new budget is 992.0
+Oct 31, 2025 4:25:36 PM StoreImpl log
+INFO: Item purchased. There are now 3 left.
+Oct 31, 2025 4:26:38 PM StoreImpl log
+INFO: A waitlist was created for item ON1111
+Oct 31, 2025 4:26:38 PM StoreImpl log
+INFO: Customer QCU1111 has been added to the waitlist for item ON1111
+Nov 02, 2025 11:23:24 AM StoreImpl log
+INFO: QCM1111 attempted to add item chocolateQC1111 in quantity 5 at price 8.0
+Nov 02, 2025 11:23:24 AM StoreImpl log
+INFO: Added 5 chocolate to the store. There is no current waitlist for this item.
+Nov 02, 2025 2:13:45 PM StoreImpl log
+INFO: QCM1111 attempted to add item chocolate QC1111 in quantity 2 at price 4.0
+Nov 02, 2025 2:13:45 PM StoreImpl log
+INFO: Added 2 chocolate to the store. There is no current waitlist for this item.
+Nov 02, 2025 2:25:47 PM StoreImpl log
+INFO: QCM1111 attempted to add item chocolate QC1111 in quantity 5 at price 8.0
+Nov 02, 2025 2:25:47 PM StoreImpl log
+INFO: Added 5 chocolate to the store. There is no current waitlist for this item.
+Nov 02, 2025 2:26:06 PM StoreImpl log
+INFO: [UDP] Replied FOUND_ID for QC1111 to /127.0.0.1 55130
+Nov 02, 2025 3:43:24 PM StoreImpl log
+INFO: QCM1111 attempted to add item chocolate QC1111 in quantity 5 at price 5.0
+Nov 02, 2025 3:43:24 PM StoreImpl log
+INFO: Added 5 chocolate to the store. There is no current waitlist for this item.
+Nov 02, 2025 3:43:47 PM StoreImpl log
+INFO: [UDP] Replied FOUND_ID for QC1111 to /127.0.0.1 59559
+Nov 02, 2025 3:51:03 PM StoreImpl log
+INFO: QCM1111 attempted to add item chocolate QC1111 in quantity 2 at price 8.0
+Nov 02, 2025 3:51:03 PM StoreImpl log
+INFO: Added 2 chocolate to the store. There is no current waitlist for this item.
+Nov 02, 2025 3:51:22 PM StoreImpl log
+INFO: [UDP] Replied FOUND_ID for QC1111 to /127.0.0.1 57482
