@@ -1,0 +1,52 @@
+// store.idl
+module StoreModule {
+    // basic item structure
+    struct Item {
+        string id;
+        string name;
+        long quantity;
+        double price;
+    };
+
+    // purchase record to hold information on purchases
+    struct PurchaseRecord {
+        string itemID;
+        string dateOfPurchase;
+    };
+
+    // using sequences as list equivalents
+    typedef sequence<Item> ItemSeq;
+    typedef sequence<PurchaseRecord> PurchaseSeq;
+    typedef sequence<string> StringSeq;
+
+    // exception
+    exception StoreException {
+        string reason;
+    };
+
+    // store interface
+    interface Store {
+        // managers ops
+        void addItem(in string managerID, in string itemID, in string itemName, in long quantity, in double price) raises (StoreException);
+
+        void removeItem(in string managerID, in string itemID, in long quantity) raises (StoreException);
+        void listItemAvailability(in string managerID) raises (StoreException);
+
+        // users ops
+        string purchaseItem(in string customerID, in string itemID, in string dateOfPurchase) raises (StoreException);
+        void findItem(in string customerID, in string itemName) raises (StoreException);
+        void returnItem(in string customerID, in string itemID, in string dateOfReturn) raises (StoreException);
+        void exchangeItem(in string customerID, in string newItemID, in string oldItemID) raises (StoreException);
+
+        // other ops
+        boolean checkIfInStock(in string itemID) raises (StoreException);
+        string addToWaitList(in string customerID, in string itemID) raises (StoreException);
+        void setCustomerBudget(in string customerID, in double amount) raises (StoreException);
+
+        PurchaseSeq getPurchases(in string customerID) raises (StoreException);
+
+        void subtractFromBalance(in string customerID, in double amount) raises (StoreException);
+        void log(in string contentToLog) raises (StoreException);
+        void setPrefix(in string prefix) raises (StoreException);
+    };
+};
