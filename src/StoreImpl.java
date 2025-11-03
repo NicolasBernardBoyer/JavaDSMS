@@ -218,7 +218,6 @@ public class StoreImpl extends StoreModule.StorePOA {
         }
         // if item quantity is more than 0 then there are some available for purchase
         else if (storage.get(itemID).GetQuantity() > 0){
-            Double budget = budgets.get(customerID);
             if (budgets.get(customerID) >= storage.get(itemID).price) {
                 storage.get(itemID).SetQuantity(storage.get(itemID).GetQuantity() - 1);
 
@@ -243,16 +242,24 @@ public class StoreImpl extends StoreModule.StorePOA {
         List<String> remoteResults = queryOtherStoresForItem(itemID, 500);
 
         if (!remoteResults.isEmpty()) {
-            String firstResult = remoteResults.get(0);
-            String otherStore = firstResult.substring(1, 3);
+            if (budgets.get(customerID) >= storage.get(itemID).price) {
+                String firstResult = remoteResults.get(0);
+                String otherStore = firstResult.substring(1, 3);
 
-            boolean success = purchaseFromOtherStore(otherStore, customerID, itemID, dateOfPurchase, 500);
+                boolean success = purchaseFromOtherStore(otherStore, customerID, itemID, dateOfPurchase, 500);
 
-            if (success) {
-                System.out.println("Successfully purchased from " + otherStore + " store.");
-                log("Successfully purchased " + itemID + " for " + customerID + " from " + otherStore +
-                        " store.");
-                return "Item purchased from " + otherStore + " store.";
+                if (success) {
+                    System.out.println("Successfully purchased from " + otherStore + " store.");
+                    log("Successfully purchased " + itemID + " for " + customerID + " from " + otherStore +
+                            " store.");
+
+                    subtractFromBalance(customerID, storage.get(itemID).price);
+                    return "Item purchased from " + otherStore + " store.";
+                }
+            } else {
+                System.out.println("You do not possess enough budget to make this purchase.");
+                log("The customer " + customerID + " does not possess the funds to make this purchase.");
+                return "Insufficient funds.";
             }
         }
 
@@ -328,8 +335,38 @@ public class StoreImpl extends StoreModule.StorePOA {
     }
 
     @Override
-    public synchronized void exchangeItem(String customerID, String newItemID, String oldItemID) {
+    public synchronized String exchangeItem(String customerID, String newItemID, String oldItemID) {
+        log("Customer " + customerID + " is attempting to exchange item " + oldItemID + " for item " + newItemID);
+        List<PurchaseRecord> customerPurchases = purchases.get(customerID);
 
+        String otherStore = newItemID.substring(0, 2);
+
+        for (PurchaseRecord record : customerPurchases) {
+            if (record.getItemID().equalsIgnoreCase(oldItemID) ) {
+                LocalDate currentDate = LocalDate.now();
+                long daysBetween = ChronoUnit.DAYS.between(record.getDateOfPurchase(), currentDate);
+
+                if (daysBetween <= 30) {
+                    boolean success = purchaseFromOtherStore(otherStore, customerID, newItemID, currentDate.format(formatter), 500);
+
+                    if (success) {
+                        System.out.println("Successfully exchanged from " + otherStore + " store.");
+                        log("Successfully exchanged " + oldItemID + " for " + newItemID+ " for customer " + customerID + " from " + otherStore +
+                                " store.");
+
+                        subtractFromBalance(customerID, storage.get(newItemID).price);
+                        returnItem(customerID, oldItemID, currentDate.format(formatter));
+
+                        return "Item exchanged from " + otherStore + " store.";
+                    }
+                } else {
+                    log("Exchange failed: The 30 day return period for this item has expired.");
+                    return "The return date has passed for this item.";
+                }
+            }
+        }
+        log("The item was not present in the purchase records.");
+        return "This item is not in our purchase records, please try again.";
     }
 
     // Gets purchases in CORBA form (need to recreate the list using StoreModule.PurchaseRecord[]
@@ -350,15 +387,6 @@ public class StoreImpl extends StoreModule.StorePOA {
             out[i] = idlPr;
         }
         return out;
-    }
-
-    // Helper methods for conversion
-    private StoreModule.PurchaseRecord toIdlPurchase(my.store.app.PurchaseRecord p) {
-        return new StoreModule.PurchaseRecord(p.getItemID(), p.getDateOfPurchase().toString());
-    }
-
-    private my.store.app.PurchaseRecord fromIdlPurchase(StoreModule.PurchaseRecord p) {
-        return new my.store.app.PurchaseRecord(p.itemID, LocalDate.parse(p.dateOfPurchase));
     }
 
     public void startUdpListener() {

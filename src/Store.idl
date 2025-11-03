@@ -36,7 +36,7 @@ module StoreModule {
         string purchaseItem(in string customerID, in string itemID, in string dateOfPurchase) raises (StoreException);
         void findItem(in string customerID, in string itemName) raises (StoreException);
         void returnItem(in string customerID, in string itemID, in string dateOfReturn) raises (StoreException);
-        void exchangeItem(in string customerID, in string newItemID, in string oldItemID) raises (StoreException);
+        string exchangeItem(in string customerID, in string newItemID, in string oldItemID) raises (StoreException);
 
         // other ops
         boolean checkIfInStock(in string itemID) raises (StoreException);
